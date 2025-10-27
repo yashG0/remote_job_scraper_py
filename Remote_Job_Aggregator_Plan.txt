@@ -1,0 +1,127 @@
+
+📘 Project: Remote Job Aggregator & Analyzer
+============================================
+
+🎯 GOAL
+--------
+Build an async system that scrapes remote jobs, stores them in MongoDB, analyzes trends (salary, skills, timezone),
+and presents insights via a FastAPI backend + Streamlit dashboard.
+
+🧩 Components:
+- Async Scraper (httpx + Selectolax)
+- MongoDB for storage
+- FastAPI for API endpoints
+- Streamlit + Plotly for visualization
+- Optional: Email alerts
+
+---------------------------------------------------
+🗂️ Folder Structure
+---------------------------------------------------
+remote-job-analyzer/
+├── backend/
+│   ├── main.py
+│   ├── api/
+│   │   ├── routes_jobs.py
+│   │   ├── routes_alerts.py
+│   ├── core/
+│   │   ├── config.py
+│   │   ├── utils.py
+│   │   ├── file_ops.py
+│   ├── services/
+│   │   ├── job_scraper.py
+│   │   ├── analyzer.py
+│   │   ├── alert_service.py
+│   ├── db/
+│   │   ├── config.py
+│
+│
+│
+├── frontend/
+│   ├── app.py
+│   ├── pages/
+│   │   ├── 1_Dashboard.py
+│   │   ├── 2_Skill_Trends.py
+│   │   ├── 3_Job_Alerts.py
+│   ├── utils/
+│   │   ├── api_client.py
+│   │   ├── plot_utils.py
+│
+├── scripts/
+│   ├── init_db.py
+│   ├── seed_data.py
+│
+├── tests/
+│   ├── test_scraper.py
+│   ├── test_api.py
+│
+├── requirements.txt
+├── README.md
+└── .env
+
+---------------------------------------------------
+🧭 Development Roadmap (2–3 Weeks)
+---------------------------------------------------
+
+WEEK 1 → Scraping & Data Layer
+-------------------------------
+✅ Setup project + virtualenv
+✅ MongoDB connection
+✅ Scrapers for:
+   - WeWorkRemotely
+   - RemoteOK
+   - FlexJobs
+✅ Parse using Selectolax
+✅ Store data in MongoDB
+✅ Periodic scraping tasks
+
+WEEK 2 → FastAPI Backend & Analytics
+-------------------------------------
+✅ Endpoints:
+   - /jobs (filter, paginate)
+   - /analytics/salary
+   - /analytics/skills
+   - /analytics/timezone
+✅ Analytics logic:
+   - Avg salary by region
+   - Top skills & demand
+   - Time-to-fill estimate
+
+WEEK 3 → Streamlit Dashboard & Alerts
+--------------------------------------
+✅ Streamlit pages (Dashboard, Trends, Alerts)
+✅ Fetch data via httpx.AsyncClient
+✅ Plotly charts (interactive analytics)
+✅ Email alerts for matching jobs (optional)
+
+---------------------------------------------------
+📊 Example Usage Flow
+---------------------------------------------------
+1️⃣ Start backend:
+   uvicorn main:app --reload
+
+2️⃣ Run scrapers:
+   python scripts/init_db.py
+   python backend/services/job_scraper.py
+
+3️⃣ Start frontend:
+   streamlit run app.py
+
+4️⃣ Access:
+   - API: http://localhost:8000/docs
+   - UI:  http://localhost:8501
+
+---------------------------------------------------
+💡 Pro Tips
+---------------------------------------------------
+- Keep scrapers modular and async
+- Use .env for credentials
+- Cache API responses for speed
+- Include analysis graphs in README
+
+---------------------------------------------------
+🏆 Resume Impact
+---------------------------------------------------
+✔ Demonstrates async scraping, API design, data analysis
+✔ Shows end-to-end project thinking
+✔ HR appeal: focuses on remote work trends & analytics
+✔ Perfect "medium-difficulty" resume project
