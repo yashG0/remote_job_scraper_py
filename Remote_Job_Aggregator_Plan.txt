@@ -24,17 +24,19 @@ remote-job-analyzer/
 │   │   ├── routes_jobs.py
 │   │   ├── routes_alerts.py
 │   ├── core/
-│   │   ├── config.py
-│   │   ├── utils.py
-│   │   ├── file_ops.py
+│   │   ├── config.py     # constants, headers, settings
+│   │   ├── utils.py      # helper functions (like parse_relative_date)
+│   │   ├── file_ops.py   # save_to_file(), read_file(), etc.
 │   ├── services/
-│   │   ├── job_scraper.py
-│   │   ├── analyzer.py
-│   │   ├── alert_service.py
+│   │   ├── job_scraper.py    # scraping + saving + deduplication
+│   │   ├── analyzer.py       # analysis data
+│   │   ├── alert_service.py  # user alert (optional)
 │   ├── db/
-│   │   ├── config.py
-│
-│
+│   │   ├── config.py  # data base config
+├── data/
+│       |-raw/      # raw scraped JSON
+│       |-cleaned/  # cleaned data if processed later
+│       |-logs/     # optional logging or failed scrape
 │
 ├── frontend/
 │   ├── app.py
